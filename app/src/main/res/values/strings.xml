@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">OpenOposFSRS</string>
+    <string name="opos_app_title">Open Opos App</string>
+    <string name="how_works">How does the app work?</string>
+    <string-array name="how_array">
+        <item>Football</item>
+        <item>Basketball</item>
+        <item>Tennis</item>
+    </string-array>
+    <string name="new_temas_btn">Ver/Crear Temas</string>
 </resources>

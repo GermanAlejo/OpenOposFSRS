@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="dark_purple">#6200EE</color>
+    <color name="well_read">#b52f30</color>
+    <!--Main background-->
+    <color name="stygian">#1A1D24</color>
+    <!--underline-->
+    <color name="simple_purple">#7a24a1</color>
+    <color name="chilean_fire">#f57b00</color>
+    <color name="medium_carmine">#d13333</color>
+    <color name="forest_blue">#2c6995</color>
+    <!--backgrounds-->
+    <color name="dark_chocolate_brown">#311F26</color>
+    <color name="black_stone">#2c1f25</color>
+    <color name="prune">#231e30</color>
+    <color name="dark_gunmetal_grey">#1b222b</color>
+    <color name="cosmos">#1c2732</color>
 </resources>
