@@ -7,6 +7,7 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 import com.german.openoposfsrs.converter.OposConverter;
+import com.german.openoposfsrs.dao.ConfigDao;
 import com.german.openoposfsrs.entity.OposConfigEntity;
 
 @Database(entities = {OposConfigEntity.class}, version = 1)
@@ -14,6 +15,7 @@ import com.german.openoposfsrs.entity.OposConfigEntity;
 public abstract class AppDatabase extends RoomDatabase {
 
     private static AppDatabase INSTANCE;
+    public abstract ConfigDao configDao();
 
     public static AppDatabase getInstance(Context context) {
         if (INSTANCE == null) {

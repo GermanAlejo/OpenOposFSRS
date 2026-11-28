@@ -44,39 +44,33 @@
 
         <TextView android:layout_width="match_parent"
                   android:layout_height="match_parent"
-                  android:text="TEST"
+                  android:text="@string/feature_1"
 
         />
         <TextView android:layout_width="match_parent"
                   android:layout_height="match_parent"
-                  android:text="TEST2"
+                  android:text="@string/feature_2"
 
         />
         <TextView android:layout_width="match_parent"
                   android:layout_height="match_parent"
-                  android:text="TEST3"
+                  android:text="@string/feature_3"
 
         />
         <TextView android:layout_width="match_parent"
                   android:layout_height="match_parent"
-                  android:text="TEST3"
+                  android:text="@string/feature_4"
 
         />
         <TextView android:layout_width="match_parent"
                   android:layout_height="match_parent"
-                  android:text="TEST3"
-
-        />
-        <TextView android:layout_width="match_parent"
-                  android:layout_height="match_parent"
-                  android:text="TEST4"
+                  android:text="@string/feature_5"
 
         />
     </LinearLayout>
 
     <!-- Button -->
-    <Button
-            android:id="@+id/new_temas_btn"
+    <Button android:id="@+id/new_temas_btn"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@string/new_temas_btn"

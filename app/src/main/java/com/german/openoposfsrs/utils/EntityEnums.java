@@ -57,7 +57,7 @@ public final class EntityEnums {
         }
 
         public int getCode() {
-            return  this.code;
+            return this.code;
         }
     }
 }

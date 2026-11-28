@@ -2,11 +2,14 @@ package com.german.openoposfsrs;
 
 import android.app.Application;
 import com.german.openoposfsrs.db.AppDatabase;
+import com.german.openoposfsrs.repository.ConfigRepository;
+import com.german.openoposfsrs.repository.ConfigRepositoryImpl;
 import timber.log.Timber;
 
 public class OposApp extends Application {
     private static final String TAG = "OposApp";
     private AppDatabase db;
+    private ConfigRepository repository;
 
     @Override
     public void onCreate() {
@@ -21,7 +24,12 @@ public class OposApp extends Application {
         } else {
             Timber.tag(TAG).i("DB Already initialized");
         }
-        //TODO: initialize REPO
+        //Initialize REPO
+        repository = new ConfigRepositoryImpl(db.configDao());
+    }
+
+    public ConfigRepository getRepository() {
+        return this.repository;
     }
 
 
