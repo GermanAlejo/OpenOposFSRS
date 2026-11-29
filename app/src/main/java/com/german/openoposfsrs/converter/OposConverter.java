@@ -48,7 +48,7 @@ public class OposConverter {
         } else if (code == HALF.getCode()) {
             return HALF;
         } else if (code == HARD.getCode()) {
-            return HIGHT;
+            return HIGH;
         } else {
             throw new IllegalArgumentException("Invalid Weigth Code");
         }

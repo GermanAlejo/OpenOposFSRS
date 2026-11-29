@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:padding="10dp"
+              android:background="@color/prune"
+              android:orientation="horizontal">
+
+    <LinearLayout android:id="@+id/edit_text_container"
+                  android:textAlignment="center"
+                  app:layout_constraintTop_toTopOf="parent"
+                  app:layout_constraintBottom_toBottomOf="parent"
+                  app:layout_constraintEnd_toStartOf="@+id/difficulty_btn_container"
+                  android:orientation="horizontal"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content">
+
+        <EditText android:id="@+id/edit_text"
+                  app:layout_constraintTop_toTopOf="parent"
+                  app:layout_constraintBottom_toBottomOf="parent"
+                  app:layout_constraintStart_toEndOf="parent"
+                  app:layout_constraintEnd_toStartOf="@+id/difficulty_btn_container"
+                  android:textAlignment="center"
+                  android:orientation="horizontal"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginEnd="5dp"
+                  android:textColor="@color/white"
+                  android:text="@string/tema_example"
+        />
+
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/difficulty_btn_container"
+                  android:textAlignment="center"
+                  app:layout_constraintTop_toTopOf="parent"
+                  app:layout_constraintBottom_toBottomOf="parent"
+                  app:layout_constraintStart_toEndOf="@id/edit_text"
+                  app:layout_constraintEnd_toStartOf="@+id/state_btn"
+                  android:orientation="horizontal"
+                  android:padding="8dp"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:background="@drawable/round_border_card">
+        <Button android:id="@+id/difficulty_btn_easy"
+                android:layout_width="25dp"
+                android:layout_height="30dp"
+                android:layout_marginEnd="5dp"
+                android:backgroundTint="@color/green"
+        />
+        <Button android:id="@+id/difficulty_btn_medium"
+                android:layout_width="25dp"
+                android:layout_height="30dp"
+                android:layout_marginEnd="5dp"
+                android:backgroundTint="@color/yellow"
+        />
+        <Button android:id="@+id/difficulty_btn_hard"
+                android:layout_width="25dp"
+                android:layout_height="30dp"
+                android:backgroundTint="@color/well_read"
+        />
+
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/state_btn"
+                  app:layout_constraintTop_toTopOf="parent"
+                  app:layout_constraintBottom_toBottomOf="parent"
+                  app:layout_constraintStart_toEndOf="@id/difficulty_btn_container"
+                  app:layout_constraintEnd_toStartOf="parent"
+                  android:orientation="horizontal"
+                  android:padding="8dp"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content">
+        <Button android:id="@+id/button2"
+                android:layout_width="25dp"
+                android:layout_height="30dp"
+                android:backgroundTint="@color/chilean_fire"
+                android:text="Button 2"
+        />
+
+
+    </LinearLayout>
+
+
+</LinearLayout>

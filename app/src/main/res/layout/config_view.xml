@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/tema_config"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/stygian"
+        android:padding="32dp">
+
+    <!-- Title -->
+    <TextView android:id="@+id/app_title"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:text="@string/opos_app_title"
+              android:textAlignment="center"
+              android:textColor="@color/white"
+              app:layout_constraintTop_toTopOf="parent"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintEnd_toEndOf="parent"
+    />
+
+    <!--Static list-->
+    <LinearLayout android:id="@+id/tema_list"
+                  android:orientation="vertical"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="30dp"
+                  android:padding="10dp"
+                  android:background="@color/prune"
+                  app:layout_constraintTop_toBottomOf="@id/app_title"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView android:id="@+id/empty_subject_text"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:textColor="@color/white"
+                  android:visibility="gone"
+                  android:text="@string/empty_subjects_text"
+        />
+
+        <include android:id="@+id/placeholder_elem1"
+                 layout="@layout/tema_display"
+        />
+        <include android:id="@+id/placeholder_elem2"
+                 layout="@layout/tema_display"
+        />
+        <include android:id="@+id/placeholder_elem3"
+                 layout="@layout/tema_display"
+        />
+
+    </LinearLayout>
+
+    <!-- Button new bloque-->
+    <Button android:id="@+id/new_bloque_btn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/new_subject"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

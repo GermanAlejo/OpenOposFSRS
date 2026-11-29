@@ -48,7 +48,7 @@ public final class EntityEnums {
     public enum Weight {
         LOW(0),
         HALF(1),
-        HIGHT(2);
+        HIGH(2);
 
         private final int code;
 

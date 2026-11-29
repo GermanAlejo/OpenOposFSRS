@@ -4,6 +4,8 @@
     <color name="black">#000000</color>
     <color name="dark_purple">#6200EE</color>
     <color name="well_read">#b52f30</color>
+    <color name="green">#198311</color>
+    <color name="yellow">#D5E40C</color>
     <!--Main background-->
     <color name="stygian">#1A1D24</color>
     <!--underline-->

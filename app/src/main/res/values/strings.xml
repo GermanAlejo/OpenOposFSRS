@@ -8,4 +8,7 @@
     <string name="feature_3">Input Each Tema data</string>
     <string name="feature_4">Get feedback from FSRS</string>
     <string name="feature_5">Organize the styding</string>
+    <string name="new_subject">New Subject</string>
+    <string name="tema_example">New Subject</string>
+    <string name="empty_subjects_text">Nothing subjects here yet...</string>
 </resources>

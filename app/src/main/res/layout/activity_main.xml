@@ -5,19 +5,20 @@
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/stygian"
         android:padding="32dp">
 
     <!-- Title -->
-    <TextView
-            android:id="@+id/app_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="@string/opos_app_title"
-            android:textAlignment="center"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="@id/how_works"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+    <TextView android:id="@+id/app_title"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:text="@string/opos_app_title"
+              android:textAlignment="center"
+              android:textColor="@color/white"
+              app:layout_constraintTop_toTopOf="parent"
+              app:layout_constraintBottom_toBottomOf="@id/how_works"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintEnd_toEndOf="parent"
     />
 
     <!-- How it works -->
@@ -27,6 +28,7 @@
             android:layout_height="wrap_content"
             android:text="@string/how_works"
             android:textAlignment="center"
+            android:textColor="@color/white"
             app:layout_constraintTop_toBottomOf="@id/app_title"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -44,26 +46,31 @@
 
         <TextView android:layout_width="match_parent"
                   android:layout_height="match_parent"
+                  android:textColor="@color/white"
                   android:text="@string/feature_1"
 
         />
         <TextView android:layout_width="match_parent"
                   android:layout_height="match_parent"
+                  android:textColor="@color/white"
                   android:text="@string/feature_2"
 
         />
         <TextView android:layout_width="match_parent"
                   android:layout_height="match_parent"
+                  android:textColor="@color/white"
                   android:text="@string/feature_3"
 
         />
         <TextView android:layout_width="match_parent"
                   android:layout_height="match_parent"
+                  android:textColor="@color/white"
                   android:text="@string/feature_4"
 
         />
         <TextView android:layout_width="match_parent"
                   android:layout_height="match_parent"
+                  android:textColor="@color/white"
                   android:text="@string/feature_5"
 
         />
@@ -74,6 +81,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@string/new_temas_btn"
+            android:textColor="@color/white"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"/>
