@@ -8,16 +8,21 @@ import androidx.room.Delete;
 
 import com.german.openoposfsrs.entity.TemaEntity;
 
+import java.util.List;
+
 @Dao
 public interface TemaDao {
-    @Query("SELECT * FROM Temas t WHERE t.uid = :id")
+    @Query("SELECT * FROM Tema t WHERE t.uid = :id")
     TemaEntity getById(Long id);
 
     @Insert
     long insert(TemaEntity tema);
 
-    @Query("SELECT * FROM Temas t ORDER BY t.createdAt DESC LIMIT 1")
+    @Query("SELECT * FROM Tema t ORDER BY t.createdAt DESC LIMIT 1")
     TemaEntity findLast();
+
+    @Query("SELECT * FROM Tema t WHERE t.configId = :configId")
+    List<TemaEntity> findAllTemasByConfigId(Long configId);
 
     @Update
     void update(TemaEntity tema);

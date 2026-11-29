@@ -27,7 +27,7 @@
                   android:layout_height="wrap_content"
                   android:layout_marginEnd="5dp"
                   android:textColor="@color/white"
-                  android:text="@string/tema_example"
+                  android:text="@string/tema_placeholder"
         />
 
     </LinearLayout>

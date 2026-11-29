@@ -40,20 +40,14 @@
                   android:text="@string/empty_subjects_text"
         />
 
-        <include android:id="@+id/placeholder_elem1"
-                 layout="@layout/tema_display"
-        />
-        <include android:id="@+id/placeholder_elem2"
-                 layout="@layout/tema_display"
-        />
-        <include android:id="@+id/placeholder_elem3"
+        <include android:id="@+id/placeholder_elem"
                  layout="@layout/tema_display"
         />
 
     </LinearLayout>
 
     <!-- Button new bloque-->
-    <Button android:id="@+id/new_bloque_btn"
+    <Button android:id="@+id/new_subject_btn"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@string/new_subject"

@@ -8,14 +8,17 @@ import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 import com.german.openoposfsrs.converter.OposConverter;
 import com.german.openoposfsrs.dao.ConfigDao;
+import com.german.openoposfsrs.dao.TemaDao;
 import com.german.openoposfsrs.entity.OposConfigEntity;
+import com.german.openoposfsrs.entity.TemaEntity;
 
-@Database(entities = {OposConfigEntity.class}, version = 1)
+@Database(entities = {OposConfigEntity.class, TemaEntity.class}, version = 1)
 @TypeConverters(OposConverter.class)
 public abstract class AppDatabase extends RoomDatabase {
 
     private static AppDatabase INSTANCE;
     public abstract ConfigDao configDao();
+    public abstract TemaDao temaDao();
 
     public static AppDatabase getInstance(Context context) {
         if (INSTANCE == null) {

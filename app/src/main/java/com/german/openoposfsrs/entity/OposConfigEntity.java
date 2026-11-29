@@ -8,7 +8,6 @@ import com.german.openoposfsrs.utils.EntityEnums;
 
 import java.time.Instant;
 
-//TODO: Add relation to bloques
 @Entity(tableName = "Opos_config")
 public class OposConfigEntity {
     @PrimaryKey(autoGenerate = true)
