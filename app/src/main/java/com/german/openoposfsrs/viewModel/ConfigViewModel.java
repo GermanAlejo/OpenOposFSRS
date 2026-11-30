@@ -2,6 +2,7 @@ package com.german.openoposfsrs.viewModel;
 
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
+import com.german.openoposfsrs.BuildConfig;
 import com.german.openoposfsrs.entity.OposConfigEntity;
 import com.german.openoposfsrs.entity.TemaEntity;
 import com.german.openoposfsrs.repository.ConfigRepository;
@@ -36,6 +37,8 @@ public class ConfigViewModel extends ViewModel {
     }
 
     public void createNewSubject(String title) {
+        //TODO for testing
+        title = temasList.getValue().size() + title;
         //Create empty subject
         TemaEntity newTema = new TemaEntity(title, config.getUid());
         configRepository.newTema(newTema);

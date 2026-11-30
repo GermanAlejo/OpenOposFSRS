@@ -11,7 +11,10 @@ import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import com.german.openoposfsrs.R;
+import com.german.openoposfsrs.adapter.TemaAdapter;
 import com.german.openoposfsrs.entity.TemaEntity;
 import com.german.openoposfsrs.utils.ActivityBinder;
 import com.german.openoposfsrs.utils.LocaleHelper;
@@ -44,12 +47,15 @@ public class ConfigActivity extends AppCompatActivity {
         Timber.tag(TAG).i("Loading Configuration view");
 
         //Get layouts
-        final ViewGroup subjectListContainer = findViewById(R.id.tema_list);
+        final ViewGroup subjectListContainer = findViewById(R.id.tema_list_container);
+        //get recyclerlist
+        final RecyclerView temasList = findViewById(R.id.tema_list);
 
         //Get subject elements container
-        final View placeholder = findViewById(R.id.placeholder_elem);
+        //final View placeholder = findViewById(R.id.placeholder_elem);
         //Get initial empty text
         final TextView emptyText = findViewById(R.id.empty_subject_text);
+        final TemaAdapter adapter = new TemaAdapter();
 
         //Get buttons
         final Button newTemaBtn = findViewById(R.id.new_subject_btn);
@@ -61,7 +67,11 @@ public class ConfigActivity extends AppCompatActivity {
         configViewModel = new ViewModelProvider(this, ViewModelFactory.getViewModelFactoryInstance())
                 .get(ConfigViewModel.class);
 
-        //Btn listener
+        //Set adapter config
+        temasList.setLayoutManager(new LinearLayoutManager(this));
+        temasList.setAdapter(adapter);
+
+        //Btn listener events
         newTemaBtn.setOnClickListener(v -> createNewSubject());
 
         //Load current temas
@@ -70,26 +80,8 @@ public class ConfigActivity extends AppCompatActivity {
             if (temaList.isEmpty()) {
                 emptyText.setVisibility(VISIBLE);
             } else {
-                LayoutInflater inflater = LayoutInflater.from(this);
-                subjectListContainer.removeAllViews();
                 emptyText.setVisibility(GONE);
-                for (TemaEntity tema : temaList) {
-                    //Create a new tema display element
-                    View newTemaView = inflater.inflate(R.layout.tema_display, subjectListContainer, false);
-                    //find child elements
-                    EditText editText = newTemaView.findViewById(R.id.edit_text);
-                    Button easy   = newTemaView.findViewById(R.id.difficulty_btn_easy);
-                    Button medium = newTemaView.findViewById(R.id.difficulty_btn_medium);
-                    Button hard   = newTemaView.findViewById(R.id.difficulty_btn_hard);
-                    Button state  = newTemaView.findViewById(R.id.button2);
-
-                    //Set listeners and observers to child elements
-                    editText.setText(tema.getTitle());
-                    newTemaView.setTag(tema);
-
-                    subjectListContainer.addView(newTemaView);
-                }
-
+                adapter.setTemas(temaList);
             }
         });
         //TODO Include bloques holding temas

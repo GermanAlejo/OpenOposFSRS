@@ -15,7 +15,7 @@ import com.german.openoposfsrs.entity.TemaEntity;
 @Database(entities = {OposConfigEntity.class, TemaEntity.class}, version = 1)
 @TypeConverters(OposConverter.class)
 public abstract class AppDatabase extends RoomDatabase {
-
+    private static final String DB_NAME = "Opos.db";
     private static AppDatabase INSTANCE;
     public abstract ConfigDao configDao();
     public abstract TemaDao temaDao();
@@ -29,5 +29,9 @@ public abstract class AppDatabase extends RoomDatabase {
             ).build();
         }
         return INSTANCE;
+    }
+
+    public String getDBName(){
+        return DB_NAME;
     }
 }

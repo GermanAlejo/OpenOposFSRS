@@ -13,13 +13,16 @@ import java.util.Locale;
 
 public class OposApp extends Application {
     private static final String TAG = "OposApp";
+    private static OposApp INSTANCE;
     private AppDatabase db;
     private ConfigRepository repository;
 
     @Override
     public void onCreate() {
         super.onCreate();
-        Timber.plant(new Timber.DebugTree());
+        if(BuildConfig.DEBUG) {
+            Timber.plant();
+        }
         Timber.tag(TAG).i("Opos application started");
         StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder()
                 .detectDiskReads().detectDiskWrites().penaltyLog().build());
@@ -50,5 +53,9 @@ public class OposApp extends Application {
         super.onTerminate();
         Timber.tag(TAG).i("Terminating Opos App - Closing opos db");
         db.close();
+    }
+
+    public static OposApp getInstance() {
+        return INSTANCE;
     }
 }
