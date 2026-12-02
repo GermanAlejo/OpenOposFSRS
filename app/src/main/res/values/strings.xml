@@ -10,5 +10,9 @@
     <string name="feature_5">Organize the styding</string>
     <string name="new_subject">New Subject</string>
     <string name="tema_placeholder">New Subject</string>
-    <string name="empty_subjects_text">Nothing subjects here yet...</string>
+    <string name="empty_subjects_text">Empty Cluster - No subjects yet</string>
+    <string name="empty_cluster_string">Empty Config - No Clusters yet</string>
+    <string name="cluster_placeholder_title">Cluster placeholder title</string>
+    <string name="empty_cluster">This cluster is empty</string>
+    <string name="new_cluster">New Cluster</string>
 </resources>

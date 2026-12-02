@@ -5,7 +5,10 @@ import androidx.room.Query;
 import androidx.room.Insert;
 import androidx.room.Update;
 import androidx.room.Delete;
+import com.german.openoposfsrs.entity.ConfigWithCluster;
 import com.german.openoposfsrs.entity.OposConfigEntity;
+
+import java.util.List;
 
 @Dao
 public interface ConfigDao {
@@ -24,4 +27,18 @@ public interface ConfigDao {
 
     @Delete
     void delete(OposConfigEntity tema);
+
+    @Query("""
+            SELECT * FROM Opos_config oc
+            JOIN Cluster c ON c.configId = oc.uid
+            WHERE oc.uid = :id
+            """)
+    ConfigWithCluster findClusterById(Long id);
+
+    @Query("""
+    SELECT * FROM Opos_config oc
+    JOIN Cluster c ON c.configId = oc.uid
+    ORDER BY c.createdAt
+    """)
+    List<ConfigWithCluster> findAllClusters();
 }

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Subject list belonging to a cluster-->
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+              xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/cluster_view"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@color/prune"
+              android:orientation="vertical"
+              android:layout_marginBottom="20dp"
+              android:padding="32dp">
+
+
+    <LinearLayout android:id="@+id/cluster_container"
+                  app:layout_constraintTop_toBottomOf="@+id/app_title_container"
+                  app:layout_constraintBottom_toTopOf="@id/tema_list_container"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  android:layout_marginTop="20dp"
+                  android:background="@drawable/round_purple_top"
+                  android:padding="10dp"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+    >
+
+        <EditText android:id="@+id/cluster_text"
+                  android:layout_width="wrap_content"
+                  android:layout_height="match_parent"
+                  android:text="@string/cluster_placeholder_title"
+                  android:textColor="@color/white"
+        />
+    </LinearLayout>
+
+    <!--Static list-->
+    <LinearLayout android:id="@+id/tema_list_container"
+                  android:orientation="vertical"
+                  android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:layout_marginTop="20dp"
+                  android:layout_marginBottom="30dp"
+                  android:background="@drawable/round_red_top"
+                  app:layout_constraintTop_toBottomOf="@id/cluster_container"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  app:layout_constraintBottom_toTopOf="parent">
+
+        <TextView android:id="@+id/empty_subject_text"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:textColor="@color/white"
+                  android:layout_margin="20dp"
+                  android:padding="10dp"
+                  android:visibility="gone"
+                  android:background="@drawable/card_round_styrgian_full"
+                  android:text="@string/empty_cluster"
+        />
+
+        <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/cluster_temas_list"
+                app:layout_constraintTop_toBottomOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="10dp"
+                android:clipToPadding="false"
+                android:background="@color/prune"/>
+
+    </LinearLayout>
+
+</LinearLayout>

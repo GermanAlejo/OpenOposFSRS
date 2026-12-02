@@ -8,41 +8,37 @@
         android:background="@color/stygian"
         android:padding="32dp">
 
-    <!-- Title -->
-    <TextView android:id="@+id/app_title"
-              android:layout_width="0dp"
-              android:layout_height="wrap_content"
-              android:text="@string/opos_app_title"
-              android:textAlignment="center"
-              android:textColor="@color/white"
-              app:layout_constraintTop_toTopOf="parent"
-              app:layout_constraintStart_toStartOf="parent"
-              app:layout_constraintEnd_toEndOf="parent"
-    />
+    <!-- App title -->
+    <include android:id="@+id/app_title_container"
+             layout="@layout/app_title"/>
 
-    <!--Static list-->
-    <LinearLayout android:id="@+id/tema_list_container"
+    <!--Cluster list-->
+    <LinearLayout android:id="@+id/cluster_list_container"
                   android:orientation="vertical"
                   android:layout_width="match_parent"
                   android:layout_height="0dp"
-                  android:layout_marginTop="30dp"
+                  android:layout_marginTop="20dp"
                   android:layout_marginBottom="30dp"
-                  android:background="@color/prune"
-                  app:layout_constraintTop_toBottomOf="@id/app_title"
+                  android:background="@drawable/card_round_red_full"
+                  app:layout_constraintTop_toBottomOf="@id/app_title_container"
                   app:layout_constraintStart_toStartOf="parent"
                   app:layout_constraintEnd_toEndOf="parent"
-                  app:layout_constraintBottom_toTopOf="@+id/new_subject_btn">
+                  app:layout_constraintBottom_toTopOf="@+id/new_cluster_btn">
 
-        <TextView android:id="@+id/empty_subject_text"
+        <TextView android:id="@+id/empty_cluster_text"
                   android:layout_width="wrap_content"
                   android:layout_height="wrap_content"
                   android:textColor="@color/white"
+                  android:padding="10dp"
+                  android:layout_margin="20dp"
                   android:visibility="gone"
-                  android:text="@string/empty_subjects_text"
+                  android:background="@drawable/card_round_styrgian_full"
+                  android:text="@string/empty_cluster_string"
         />
 
+        <!--Cluster-->
         <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/tema_list"
+                android:id="@+id/cluster_list"
                 app:layout_constraintTop_toBottomOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -50,17 +46,17 @@
                 android:orientation="vertical"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:padding="10dp"
+                android:padding="20dp"
                 android:clipToPadding="false"
-                android:background="@color/prune"/>
+        />
 
     </LinearLayout>
 
     <!-- Button new bloque-->
-    <Button android:id="@+id/new_subject_btn"
+    <Button android:id="@+id/new_cluster_btn"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/new_subject"
+            android:text="@string/new_cluster"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"/>

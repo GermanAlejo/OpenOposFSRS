@@ -1,25 +1,40 @@
 package com.german.openoposfsrs.repository;
 
-import com.german.openoposfsrs.entity.OposConfigEntity;
-import com.german.openoposfsrs.entity.TemaEntity;
+import com.german.openoposfsrs.entity.*;
 
 import java.util.List;
 import java.util.function.Consumer;
 
 public interface ConfigRepository {
+    //Config Methods
     void loadInitial(Consumer<OposConfigEntity> callback);
 
-    void getConfigById(Long id, Consumer<OposConfigEntity> callback);
+    void findConfigById(Long id, Consumer<OposConfigEntity> callback);
 
-    void findLast(Consumer<OposConfigEntity> callback);
+    void findLastConfig(Consumer<OposConfigEntity> callback);
 
-    void saveConfig(OposConfigEntity tema);
+    void insert(OposConfigEntity tema);
 
-    void deleteConfig(OposConfigEntity tema);
+    void delete(OposConfigEntity tema);
 
-    void updateConfig(OposConfigEntity tema);
+    void update(OposConfigEntity tema);
 
-    void findAllConfigTemas(Long configId, Consumer<List<TemaEntity>> callback);
+    //ClusterMethods
+    void findClusterById(Long id, Consumer<ClusterEntity> callback);
+    void findClusterLast(Consumer<ClusterEntity> callback);
+    void findAllClusters(Consumer<List<ClusterEntity>> callback);
+    void findAllClusterByConfigId(Long id, Consumer<List<ConfigWithCluster>> callback);
+    void findAllItemsByConfigId(Long id, Consumer<List<ClusterWithTemas>> callback);
+    void insert(ClusterEntity cluster);
+    void update(ClusterEntity cluster);
+    void delete(ClusterEntity cluster);
 
-    void newTema(TemaEntity tema);
+    //Temas Methods
+    void findTemaById(Long id, Consumer<TemaEntity> callback);
+    void findTemaLast(Consumer<TemaEntity> callback);
+    void findAllTemas(Consumer<List<TemaEntity>> callback);
+    void insert(TemaEntity tema);
+    void update(TemaEntity tema);
+    void delete(TemaEntity tema);
+
 }

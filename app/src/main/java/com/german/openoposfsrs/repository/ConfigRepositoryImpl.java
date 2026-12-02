@@ -1,9 +1,9 @@
 package com.german.openoposfsrs.repository;
 
+import com.german.openoposfsrs.dao.ClusterDao;
 import com.german.openoposfsrs.dao.ConfigDao;
 import com.german.openoposfsrs.dao.TemaDao;
-import com.german.openoposfsrs.entity.OposConfigEntity;
-import com.german.openoposfsrs.entity.TemaEntity;
+import com.german.openoposfsrs.entity.*;
 import timber.log.Timber;
 
 import java.util.List;
@@ -14,11 +14,13 @@ import java.util.function.Consumer;
 public class ConfigRepositoryImpl implements ConfigRepository {
     private static final String TAG = "ConfigRepositoryImpl";
     private final ConfigDao configDao;
+    private final ClusterDao clusterDao;
     private final TemaDao temaDao;
     private final ExecutorService executorService;
 
-    public ConfigRepositoryImpl (ConfigDao configDao, TemaDao temaDao) {
+    public ConfigRepositoryImpl(ConfigDao configDao, ClusterDao clusterDao, TemaDao temaDao) {
         this.configDao = configDao;
+        this.clusterDao = clusterDao;
         this.temaDao = temaDao;
         executorService = Executors.newSingleThreadExecutor();
     }
@@ -38,45 +40,101 @@ public class ConfigRepositoryImpl implements ConfigRepository {
         });
     }
 
+    //config methods
     @Override
-    public void getConfigById(Long id, Consumer<OposConfigEntity> callback) {
+    public void findConfigById(Long id, Consumer<OposConfigEntity> callback) {
         executorService.execute(() -> callback.accept(configDao.getById(id)));
     }
 
     @Override
-    public void findLast(Consumer<OposConfigEntity> callback) {
+    public void findLastConfig(Consumer<OposConfigEntity> callback) {
         executorService.execute(() -> callback.accept(configDao.findLast()));
     }
 
     @Override
-    public void saveConfig(OposConfigEntity config) {
+    public void insert(OposConfigEntity config) {
         executorService.execute(() -> configDao.insert(config));
     }
 
     @Override
-    public void deleteConfig(OposConfigEntity config) {
+    public void delete(OposConfigEntity config) {
         executorService.execute(() -> configDao.delete(config));
     }
 
     @Override
-    public void updateConfig(OposConfigEntity config) {
+    public void update(OposConfigEntity config) {
         executorService.execute(() -> configDao.update(config));
     }
 
+    //Cluster methods
     @Override
-    public void findAllConfigTemas(Long configId, Consumer<List<TemaEntity>> callback) {
-        executorService.execute(() -> {
-            List<TemaEntity> allTemas = temaDao.findAllTemasByConfigId(configId);
-            if(allTemas == null) {
-                Timber.tag(TAG).w("Null values in returned from dao");
-                throw new RuntimeException("Null values in dao for temas");
-            }
-            callback.accept(allTemas);
-        });
+    public void findAllClusters(Consumer<List<ClusterEntity>> callback) {
+        executorService.execute(() -> callback.accept(clusterDao.findAll()));
     }
 
     @Override
-    public void newTema(TemaEntity newTema) {
-        executorService.execute(() -> temaDao.insert(newTema));
+    public void findClusterById(Long id, Consumer<ClusterEntity> callback) {
+        executorService.execute(() -> callback.accept(clusterDao.findById(id)));
+    }
+
+    @Override
+    public void findAllClusterByConfigId(Long id, Consumer<List<ConfigWithCluster>> callback) {
+        executorService.execute(() -> callback.accept(clusterDao.findAllClustersByConfigId(id)));
+    }
+
+    @Override
+    public void findAllItemsByConfigId(Long id, Consumer<List<ClusterWithTemas>> callback) {
+        executorService.execute(() -> callback.accept(clusterDao.findAllItemsByConfigId(id)));
+    }
+
+    @Override
+    public void findClusterLast(Consumer<ClusterEntity> callback) {
+        executorService.execute(() -> callback.accept(clusterDao.findLast()));
+    }
+
+    @Override
+    public void insert(ClusterEntity cluster) {
+        executorService.execute(() -> clusterDao.insert(cluster));
+    }
+
+    @Override
+    public void update(ClusterEntity cluster) {
+        executorService.execute(() -> clusterDao.update(cluster));
+    }
+
+    @Override
+    public void delete(ClusterEntity cluster) {
+        executorService.execute(() -> clusterDao.delete(cluster));
+    }
+
+    //Temas methods
+    @Override
+    public void findTemaById(Long id, Consumer<TemaEntity> callback) {
+        executorService.execute(() -> callback.accept(temaDao.findById(id)));
+    }
+
+    @Override
+    public void findTemaLast(Consumer<TemaEntity> callback) {
+        executorService.execute(() -> callback.accept(temaDao.findLast()));
+    }
+
+    @Override
+    public void findAllTemas(Consumer<List<TemaEntity>> callback) {
+        executorService.execute(() -> callback.accept(temaDao.findAll()));
+    }
+
+    @Override
+    public void insert(TemaEntity tema) {
+        executorService.execute(() -> temaDao.insert(tema));
+    }
+
+    @Override
+    public void update(TemaEntity tema) {
+        executorService.execute(() -> temaDao.update(tema));
+    }
+
+    @Override
+    public void delete(TemaEntity tema) {
+        executorService.execute(() -> temaDao.delete(tema));
     }
 }

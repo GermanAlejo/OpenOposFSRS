@@ -2,11 +2,8 @@ package com.german.openoposfsrs.activity;
 
 import android.content.Context;
 import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,8 +11,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.german.openoposfsrs.R;
+import com.german.openoposfsrs.adapter.ClusterAdapter;
 import com.german.openoposfsrs.adapter.TemaAdapter;
-import com.german.openoposfsrs.entity.TemaEntity;
 import com.german.openoposfsrs.utils.ActivityBinder;
 import com.german.openoposfsrs.utils.LocaleHelper;
 import com.german.openoposfsrs.utils.ViewModelFactory;
@@ -43,22 +40,25 @@ public class ConfigActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.config_view);
+        setContentView(R.layout.config_display);
         Timber.tag(TAG).i("Loading Configuration view");
 
-        //Get layouts
-        final ViewGroup subjectListContainer = findViewById(R.id.tema_list_container);
+        //Get Cluster container
+        final ViewGroup clusterContainer = findViewById(R.id.cluster_list_container);
         //get recyclerlist
-        final RecyclerView temasList = findViewById(R.id.tema_list);
+        final RecyclerView clusterList = findViewById(R.id.cluster_list);
 
         //Get subject elements container
         //final View placeholder = findViewById(R.id.placeholder_elem);
         //Get initial empty text
-        final TextView emptyText = findViewById(R.id.empty_subject_text);
-        final TemaAdapter adapter = new TemaAdapter();
+        final TextView emptyText = findViewById(R.id.empty_cluster_text);
+        final TextView emptySubject;
+
+        final ClusterAdapter clusterAdapter = new ClusterAdapter();
+        final TemaAdapter temaAdapter = new TemaAdapter();
 
         //Get buttons
-        final Button newTemaBtn = findViewById(R.id.new_subject_btn);
+        final Button newClusterBtn = findViewById(R.id.new_cluster_btn);
 
         //Get binder
         final ActivityBinder binder = new ActivityBinder(this, this);
@@ -68,20 +68,22 @@ public class ConfigActivity extends AppCompatActivity {
                 .get(ConfigViewModel.class);
 
         //Set adapter config
-        temasList.setLayoutManager(new LinearLayoutManager(this));
-        temasList.setAdapter(adapter);
+        clusterList.setLayoutManager(new LinearLayoutManager(this));
+        clusterList.setAdapter(clusterAdapter);
 
         //Btn listener events
-        newTemaBtn.setOnClickListener(v -> createNewSubject());
+        newClusterBtn.setOnClickListener(v -> configViewModel.createNewCluster("Nuevo Bloque"));
 
         //Load current temas
-        configViewModel.getTemasList().observe(this, temaList -> {
+        configViewModel.getAllClusters().observe(this, items -> {
             //change visibility depending on whether we already have subjects
-            if (temaList.isEmpty()) {
+            if (items.isEmpty()) {
                 emptyText.setVisibility(VISIBLE);
+                clusterList.setVisibility(GONE);
             } else {
                 emptyText.setVisibility(GONE);
-                adapter.setTemas(temaList);
+                clusterList.setVisibility(VISIBLE);
+                clusterAdapter.setItemsList(items);
             }
         });
         //TODO Include bloques holding temas
@@ -93,11 +95,7 @@ public class ConfigActivity extends AppCompatActivity {
 
     }
 
-    private void createNewSubject() {
-        //TODO Here read output from popup
-        String title = getString(R.string.tema_placeholder);
-        configViewModel.createNewSubject(title);
-    }
+
 
     @Override
     protected void onDestroy() {

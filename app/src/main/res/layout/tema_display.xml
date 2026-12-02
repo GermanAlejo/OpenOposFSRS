@@ -4,7 +4,8 @@
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
               android:padding="10dp"
-              android:background="@color/prune"
+              android:layout_marginBottom="20dp"
+              android:background="@drawable/card_round_blue_top"
               android:orientation="horizontal">
 
     <LinearLayout android:id="@+id/edit_text_container"
@@ -42,7 +43,7 @@
                   android:padding="8dp"
                   android:layout_width="wrap_content"
                   android:layout_height="wrap_content"
-                  android:background="@drawable/round_border_card">
+                  android:background="@drawable/card_round_styrgian_full">
         <Button android:id="@+id/difficulty_btn_easy"
                 android:layout_width="25dp"
                 android:layout_height="30dp"

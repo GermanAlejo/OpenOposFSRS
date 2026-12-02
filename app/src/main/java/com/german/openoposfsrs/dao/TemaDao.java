@@ -13,7 +13,7 @@ import java.util.List;
 @Dao
 public interface TemaDao {
     @Query("SELECT * FROM Tema t WHERE t.uid = :id")
-    TemaEntity getById(Long id);
+    TemaEntity findById(Long id);
 
     @Insert
     long insert(TemaEntity tema);
@@ -21,8 +21,8 @@ public interface TemaDao {
     @Query("SELECT * FROM Tema t ORDER BY t.createdAt DESC LIMIT 1")
     TemaEntity findLast();
 
-    @Query("SELECT * FROM Tema t WHERE t.configId = :configId")
-    List<TemaEntity> findAllTemasByConfigId(Long configId);
+    @Query("SELECT * FROM Tema")
+    List<TemaEntity> findAll();
 
     @Update
     void update(TemaEntity tema);

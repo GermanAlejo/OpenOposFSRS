@@ -8,13 +8,14 @@ import com.german.openoposfsrs.converter.OposConverter;
 import com.german.openoposfsrs.utils.EntityEnums;
 
 import java.time.Instant;
+import java.util.Objects;
 
 
 @Entity(tableName = "Tema",
         foreignKeys = @ForeignKey(
-                entity = OposConfigEntity.class,
+                entity = ClusterEntity.class,
                 parentColumns = "uid",
-                childColumns = "configId",
+                childColumns = "clusterId",
                 onDelete = ForeignKey.CASCADE
         )
 )
@@ -28,16 +29,16 @@ public class TemaEntity {
     private EntityEnums.State state;
     @TypeConverters(OposConverter.class)
     private EntityEnums.Weight weight;
-    private Long configId;
+    //Relation to a cluster
+    private Long clusterId;
     private Instant createdAt;
 
-
-    public TemaEntity(String title, long configId) {
+    public TemaEntity(String title, long clusterId) {
         this.title = title;
         this.difficulty = EntityEnums.Difficulty.EASY;
         this.state = EntityEnums.State.PENDING;
         this.weight = EntityEnums.Weight.LOW;
-        this.configId = configId;
+        this.clusterId = clusterId;
         this.createdAt = Instant.now();
     }
 
@@ -81,12 +82,12 @@ public class TemaEntity {
         this.weight = weight;
     }
 
-    public Long getConfigId() {
-        return configId;
+    public Long getClusterId() {
+        return clusterId;
     }
 
-    public void setConfigId(Long configId) {
-        this.configId = configId;
+    public void setClusterId(Long clusterId) {
+        this.clusterId = clusterId;
     }
 
     public Instant getCreatedAt() {
@@ -95,5 +96,22 @@ public class TemaEntity {
 
     public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        TemaEntity that = (TemaEntity) o;
+        return Objects.equals(uid, that.uid) &&
+                Objects.equals(title, that.title) &&
+                difficulty == that.difficulty &&
+                state == that.state &&
+                weight == that.weight &&
+                Objects.equals(clusterId, that.clusterId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(uid, title, difficulty, state, weight, clusterId);
     }
 }

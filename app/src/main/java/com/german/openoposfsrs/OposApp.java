@@ -34,7 +34,7 @@ public class OposApp extends Application {
             Timber.tag(TAG).i("DB Already initialized");
         }
         //Initialize REPO
-        repository = new ConfigRepositoryImpl(db.configDao(), db.temaDao());
+        repository = new ConfigRepositoryImpl(db.configDao(), db.clusterDao(), db.temaDao());
     }
 
     public ConfigRepository getRepository() {

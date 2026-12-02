@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Border color (only the top part will be visible) -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/chilean_fire" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+
+    <!-- Card fill, shifted down by the border thickness -->
+    <item android:top="5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/black_stone" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+
+</layer-list>
