@@ -3,5 +3,7 @@
     <style name="body_main">
         <item name="android:padding">20dp</item>
         <item name="background">@color/stygian</item>
+        <item name="android:fitsSystemWindows">true</item>
+
     </style>
 </resources>
