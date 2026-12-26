@@ -2,14 +2,19 @@
 <androidx.constraintlayout.widget.ConstraintLayout
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:android="http://schemas.android.com/apk/res/android"
-        android:id="@+id/tema_config"
+        android:id="@+id/config_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/stygian"
-        android:padding="32dp">
+        style="@style/body_main">
 
     <!-- App title -->
     <include android:id="@+id/app_title_container"
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             app:layout_constraintTop_toTopOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintBottom_toTopOf="@+id/cluster_list_container"
              layout="@layout/app_title"/>
 
     <!--Cluster list-->

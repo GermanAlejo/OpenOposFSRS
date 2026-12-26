@@ -1,11 +1,14 @@
 package com.german.openoposfsrs.utils;
 
 import androidx.annotation.NonNull;
+import androidx.lifecycle.SavedStateHandle;
+import androidx.lifecycle.SavedStateHandleSupport;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.viewmodel.CreationExtras;
 import com.german.openoposfsrs.OposApp;
 import com.german.openoposfsrs.repository.ConfigRepository;
+import com.german.openoposfsrs.viewModel.ClusterViewModel;
 import com.german.openoposfsrs.viewModel.ConfigViewModel;
 import timber.log.Timber;
 
@@ -46,12 +49,16 @@ public class ViewModelFactory implements ViewModelProvider.Factory {
             throw new RuntimeException("Cannot create view model");
         }
 
+        SavedStateHandle handle = SavedStateHandleSupport.createSavedStateHandle(extras);
         if(modelClass.isAssignableFrom(ConfigViewModel.class)) {
             ConfigRepository repo = app.getRepository();
             return (T) new ConfigViewModel(repo);
         }
+        if(modelClass.isAssignableFrom(ClusterViewModel.class)) {
+            ConfigRepository repo = app.getRepository();
+            return (T) new ClusterViewModel(repo, handle);
+        }
         Timber.tag(TAG).e("Error in ViewModel factory");
         throw new IllegalArgumentException("Unknown ViewModel: " + modelClass);
-        //to get values use SavedStateHandle handle = SavedStateHandleSupport.createSavedStateHandle(extras);
     }
 }

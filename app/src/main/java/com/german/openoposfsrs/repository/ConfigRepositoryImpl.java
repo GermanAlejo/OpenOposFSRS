@@ -3,9 +3,11 @@ package com.german.openoposfsrs.repository;
 import com.german.openoposfsrs.dao.ClusterDao;
 import com.german.openoposfsrs.dao.ConfigDao;
 import com.german.openoposfsrs.dao.TemaDao;
+import com.german.openoposfsrs.db.AppDatabase;
 import com.german.openoposfsrs.entity.*;
 import timber.log.Timber;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -13,15 +15,17 @@ import java.util.function.Consumer;
 
 public class ConfigRepositoryImpl implements ConfigRepository {
     private static final String TAG = "ConfigRepositoryImpl";
+    private final AppDatabase db;
     private final ConfigDao configDao;
     private final ClusterDao clusterDao;
     private final TemaDao temaDao;
     private final ExecutorService executorService;
 
-    public ConfigRepositoryImpl(ConfigDao configDao, ClusterDao clusterDao, TemaDao temaDao) {
-        this.configDao = configDao;
-        this.clusterDao = clusterDao;
-        this.temaDao = temaDao;
+    public ConfigRepositoryImpl(AppDatabase db) {
+        this.db = db;
+        this.configDao = db.configDao();
+        this.clusterDao = db.clusterDao();
+        this.temaDao = db.temaDao();
         executorService = Executors.newSingleThreadExecutor();
     }
 
@@ -105,6 +109,37 @@ public class ConfigRepositoryImpl implements ConfigRepository {
     @Override
     public void delete(ClusterEntity cluster) {
         executorService.execute(() -> clusterDao.delete(cluster));
+    }
+
+    @Override
+    public void saveClusterWithTemas(ClusterWithTemas item, Runnable onDone) {
+        executorService.execute(() -> {
+            db.runInTransaction(() -> {
+                ClusterEntity cluster = item.getCluster();
+                long clusterId;
+                //check if the cluster is already created
+                if (cluster.getUid() == null || cluster.getUid() == 0) {
+                    clusterId = clusterDao.insert(cluster);
+                } else {
+                    clusterDao.update(cluster);
+                    clusterId = cluster.getUid();
+                }
+
+                List<TemaEntity> temas = item.getTemas();
+                List<Long> keep = new ArrayList<>();
+                for (TemaEntity t : temas) if (t.getUid() > 0) keep.add(t.getUid());
+
+                if (keep.isEmpty()) temaDao.deleteAllByCluster(clusterId);
+                else temaDao.deleteByClusterNotIn(clusterId, keep);
+
+                for (TemaEntity t : temas) {
+                    if (t.getUid() < 0) t.setUid(0L);
+                    t.setClusterId(clusterId);
+                }
+                temaDao.upsertAll(temas);
+            });
+            onDone.run();
+        });
     }
 
     //Temas methods

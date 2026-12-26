@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/cluster_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        style="@style/body_main">
+
+    <!-- App title -->
+    <include android:id="@+id/app_title_container"
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             layout="@layout/app_title"/>
+
+    <LinearLayout android:id="@+id/edit_cluster_container"
+                  android:background="@drawable/round_purple_top"
+                  android:orientation="vertical"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  app:layout_constraintTop_toBottomOf="@+id/app_title_container"
+                  app:layout_constraintBottom_toTopOf="@+id/edit_tema_list_container"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  android:layout_marginTop="20dp">
+
+        <EditText android:id="@+id/cluster_edit_title"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="@string/cluster_placeholder_title"
+                  android:textColor="@color/white"
+        />
+    </LinearLayout>
+
+    <!--Static list-->
+    <LinearLayout android:id="@+id/edit_tema_list_container"
+                  android:orientation="vertical"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  app:layout_constraintTop_toBottomOf="@+id/edit_cluster_container"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  android:layout_marginTop="20dp"
+                  android:layout_marginBottom="30dp"
+                  android:background="@drawable/round_red_top">
+
+
+        <TextView android:id="@+id/empty_subject_text"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:textColor="@color/white"
+                  android:layout_margin="20dp"
+                  android:padding="10dp"
+                  android:visibility="gone"
+                  android:background="@drawable/card_round_styrgian_full"
+                  android:text="@string/empty_cluster"
+        />
+
+        <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/cluster_temas_list"
+                app:layout_constraintTop_toBottomOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:clipToPadding="false"
+                android:background="@color/prune"
+        />
+
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/edit_cluster_btn_container"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:orientation="vertical"
+                  app:layout_constraintBottom_toBottomOf="parent"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Button new tema-->
+        <Button android:id="@+id/new_tema_btn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/new_subject"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/save_cluster_btn"/>
+
+        <LinearLayout android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="horizontal">
+
+            <!-- Button save cluster with temas -->
+            <Button android:id="@+id/save_cluster_btn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/save_cluster"
+                    android:backgroundTint="@color/green"/>
+
+            <!-- Button delete bloque-->
+            <Button android:id="@+id/delete_cluster_btn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/delete_cluster"
+                    android:backgroundTint="@color/well_read"/>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

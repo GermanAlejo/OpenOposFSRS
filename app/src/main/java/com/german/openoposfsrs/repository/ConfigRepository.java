@@ -28,6 +28,7 @@ public interface ConfigRepository {
     void insert(ClusterEntity cluster);
     void update(ClusterEntity cluster);
     void delete(ClusterEntity cluster);
+    void saveClusterWithTemas(ClusterWithTemas item, Runnable onDone);
 
     //Temas Methods
     void findTemaById(Long id, Consumer<TemaEntity> callback);

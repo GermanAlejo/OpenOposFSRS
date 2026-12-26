@@ -35,9 +35,9 @@ public class MainActivity extends AppCompatActivity {
         ActivityBinder binder = new ActivityBinder(this, this);
 
         //Btn to next view
-        final Button toTemasButton = findViewById(R.id.new_temas_btn);
+        final Button openConfigBtn = findViewById(R.id.view_config_btn);
 
         //Open new view when btn is tap
-        binder.openNewViewListener(toTemasButton, ConfigActivity.class, null, null);
+        binder.openNewViewListener(openConfigBtn, ConfigActivity.class, null, null);
     }
 }

@@ -17,7 +17,7 @@ public final class LocaleHelper {
      * @return
      */
     public static Context setLocale(Context context, String languageCode) {
-        Locale locale = null;   // ← was new Locale(languageCode)
+        Locale locale = null;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
             locale = Locale.of(languageCode);
         } else {

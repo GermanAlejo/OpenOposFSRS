@@ -2,7 +2,7 @@
     <string name="app_name">OpenOposFSRS</string>
     <string name="opos_app_title">Open Opos App</string>
     <string name="how_works">How does the app work?</string>
-    <string name="new_temas_btn">Ver/Crear Temas</string>
+    <string name="new_temas_btn">View current configuration</string>
     <string name="feature_1">App Features:</string>
     <string name="feature_2">Create Temas</string>
     <string name="feature_3">Input Each Tema data</string>
@@ -15,4 +15,6 @@
     <string name="cluster_placeholder_title">Cluster placeholder title</string>
     <string name="empty_cluster">This cluster is empty</string>
     <string name="new_cluster">New Cluster</string>
+    <string name="save_cluster">Save Cluster</string>
+    <string name="delete_cluster">Delete Cluster</string>
 </resources>

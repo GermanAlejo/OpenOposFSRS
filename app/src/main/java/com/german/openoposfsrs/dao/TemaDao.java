@@ -5,6 +5,7 @@ import androidx.room.Query;
 import androidx.room.Insert;
 import androidx.room.Update;
 import androidx.room.Delete;
+import androidx.room.Upsert;
 
 import com.german.openoposfsrs.entity.TemaEntity;
 
@@ -29,4 +30,13 @@ public interface TemaDao {
 
     @Delete
     void delete(TemaEntity tema);
+
+    @Upsert
+    void upsertAll(List<TemaEntity> temas);
+
+    @Query("DELETE FROM Tema WHERE clusterId = :clusterId")
+    void deleteAllByCluster(long clusterId);
+
+    @Query("DELETE FROM Tema WHERE clusterId = :clusterId AND uid NOT IN (:keepIds)")
+    void deleteByClusterNotIn(long clusterId, List<Long> keepIds);
 }

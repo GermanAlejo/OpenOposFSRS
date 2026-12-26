@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel;
 import com.german.openoposfsrs.entity.ClusterEntity;
 import com.german.openoposfsrs.entity.ClusterWithTemas;
 import com.german.openoposfsrs.entity.OposConfigEntity;
-import com.german.openoposfsrs.entity.TemaEntity;
 import com.german.openoposfsrs.repository.ConfigRepository;
 import timber.log.Timber;
 
@@ -46,25 +45,6 @@ public class ConfigViewModel extends ViewModel {
         });
     }
 
-    public void createNewCluster(String title) {
-        ClusterEntity newCluster = new ClusterEntity(title, config.getUid());
-        configRepository.insert(newCluster);
-        //Save into live data
-        List<ClusterWithTemas> items = new ArrayList<>(allClusters.getValue());
-        ClusterWithTemas newTema = new ClusterWithTemas(newCluster, new ArrayList<>());
-        items.add(newTema);
-        allClusters.setValue(items);
-    }
-
-    public void createNewSubject(Long clusterId, String title) {
-        //TODO for testing
-        title = clusterList.getValue().size() + title;
-        //Create empty subject
-        TemaEntity newTema = new TemaEntity(title, config.getUid());
-        newTema.setClusterId(clusterId);
-        configRepository.insert(newTema);
-    }
-
     public MutableLiveData<List<ClusterEntity>> getClusterList() {
         return clusterList;
     }
@@ -73,9 +53,13 @@ public class ConfigViewModel extends ViewModel {
         return allClusters;
     }
 
+    public OposConfigEntity getCurrentConfig() {
+        return config;
+    }
+
     @Override
     protected void onCleared() {
-        Timber.tag(TAG).i("Clearing timer");
+        Timber.tag(TAG).i("Clearing Config VM");
         super.onCleared();
     }
 

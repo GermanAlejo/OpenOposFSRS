@@ -11,7 +11,7 @@ import java.util.List;
 public interface ClusterDao {
 
     @Insert
-    void insert(ClusterEntity cluster);
+    long insert(ClusterEntity cluster);
 
     @Query("SELECT * FROM Cluster c WHERE c.uid = :id")
     ClusterEntity findById(Long id);
@@ -35,11 +35,11 @@ public interface ClusterDao {
     @Delete
     void delete(ClusterEntity tema);
 
+    @Transaction
     @Query("""
             SELECT * FROM Cluster c
-            JOIN Tema t on t.clusterId = c.uid
             WHERE c.configId = :id
-            ORDER BY t.createdAt
+            ORDER BY createdAt
             """)
     List<ClusterWithTemas> findAllItemsByConfigId(Long id);
 

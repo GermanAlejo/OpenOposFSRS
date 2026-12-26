@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="body_main">
+        <item name="android:padding">20dp</item>
+        <item name="background">@color/stygian</item>
+    </style>
 </resources>

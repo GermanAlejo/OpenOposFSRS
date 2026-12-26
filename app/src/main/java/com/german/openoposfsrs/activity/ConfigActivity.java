@@ -2,7 +2,6 @@ package com.german.openoposfsrs.activity;
 
 import android.content.Context;
 import android.os.Bundle;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
@@ -12,17 +11,21 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.german.openoposfsrs.R;
 import com.german.openoposfsrs.adapter.ClusterAdapter;
-import com.german.openoposfsrs.adapter.TemaAdapter;
 import com.german.openoposfsrs.utils.ActivityBinder;
 import com.german.openoposfsrs.utils.LocaleHelper;
 import com.german.openoposfsrs.utils.ViewModelFactory;
 import com.german.openoposfsrs.viewModel.ConfigViewModel;
 import timber.log.Timber;
 
+import java.io.Serializable;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
+import java.util.function.Supplier;
 
 import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
+import static com.german.openoposfsrs.utils.ActivityConstants.CONFIG_ID_KEY;
 
 public class ConfigActivity extends AppCompatActivity {
     private static final String TAG = "ConfigActivity";
@@ -44,18 +47,14 @@ public class ConfigActivity extends AppCompatActivity {
         Timber.tag(TAG).i("Loading Configuration view");
 
         //Get Cluster container
-        final ViewGroup clusterContainer = findViewById(R.id.cluster_list_container);
         //get recyclerlist
         final RecyclerView clusterList = findViewById(R.id.cluster_list);
 
         //Get subject elements container
-        //final View placeholder = findViewById(R.id.placeholder_elem);
         //Get initial empty text
         final TextView emptyText = findViewById(R.id.empty_cluster_text);
-        final TextView emptySubject;
 
         final ClusterAdapter clusterAdapter = new ClusterAdapter();
-        final TemaAdapter temaAdapter = new TemaAdapter();
 
         //Get buttons
         final Button newClusterBtn = findViewById(R.id.new_cluster_btn);
@@ -72,7 +71,10 @@ public class ConfigActivity extends AppCompatActivity {
         clusterList.setAdapter(clusterAdapter);
 
         //Btn listener events
-        newClusterBtn.setOnClickListener(v -> configViewModel.createNewCluster("Nuevo Bloque"));
+        //Event to create new empty cluster
+        binder.openNewViewListener(newClusterBtn, ClusterActivity.class, null, setClusterActivityUI());
+
+        //TODO: Event to edit a cluster
 
         //Load current temas
         configViewModel.getAllClusters().observe(this, items -> {
@@ -83,7 +85,7 @@ public class ConfigActivity extends AppCompatActivity {
             } else {
                 emptyText.setVisibility(GONE);
                 clusterList.setVisibility(VISIBLE);
-                clusterAdapter.setItemsList(items);
+                clusterAdapter.submitList(items);
             }
         });
         //TODO Include bloques holding temas
@@ -102,5 +104,13 @@ public class ConfigActivity extends AppCompatActivity {
         super.onDestroy();
     }
 
-
+    /**
+     * Set map with values for the cluster edit/new UI
+     * @return
+     */
+    private Map<String, Supplier<Serializable>> setClusterActivityUI() {
+        Map<String, Supplier<Serializable>> valueMap = new HashMap<>();
+        valueMap.put(CONFIG_ID_KEY, () -> configViewModel.getCurrentConfig().getUid());
+        return valueMap;
+    }
 }
