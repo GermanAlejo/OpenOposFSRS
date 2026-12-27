@@ -16,7 +16,6 @@ public class ConfigViewModel extends ViewModel {
     private final ConfigRepository configRepository;
     private OposConfigEntity config;
     //Live data
-    private final MutableLiveData<List<ClusterEntity>> clusterList = new MutableLiveData<>();
     private final MutableLiveData<List<ClusterWithTemas>> allClusters = new MutableLiveData<>();
 
     public ConfigViewModel(ConfigRepository configRepository) {
@@ -31,30 +30,25 @@ public class ConfigViewModel extends ViewModel {
 
     private void initializeDisplayData() {
         Timber.tag(TAG).i("Initializing display data");
-        configRepository.findAllItemsByConfigId(config.getUid(), result -> {
-            Timber.tag(TAG).i("Searching list of subjects");
-            //List<ClusterEntity> clusterEntityList = result.stream()
-            //        .filter(Objects::isNull)
-            //        .flatMap(configWithCluster -> configWithCluster
-            //                .getClusterList()
-            //                .stream()
-            //                .filter(Objects::nonNull)
-            //        ).collect(Collectors.toList());
-            //clusterList.postValue(clusterEntityList);
-            allClusters.postValue(result);
-        });
-    }
-
-    public MutableLiveData<List<ClusterEntity>> getClusterList() {
-        return clusterList;
+        configRepository.findAllItemsByConfigId(config.getUid(), allClusters::postValue);
     }
 
     public MutableLiveData<List<ClusterWithTemas>> getAllClusters() {
         return allClusters;
     }
 
+    public void setAllClusters(List<ClusterWithTemas> clusters) {
+        allClusters.setValue(clusters);
+    }
+
     public OposConfigEntity getCurrentConfig() {
         return config;
+    }
+
+    public void updateLiveData() {
+        Timber.tag(TAG).i("Updating display data");
+        //update clusters
+        configRepository.findAllItemsByConfigId(config.getUid(), allClusters::postValue);
     }
 
     @Override

@@ -97,7 +97,12 @@ public class ConfigActivity extends AppCompatActivity {
 
     }
 
-
+    @Override
+    protected void onResume() {
+        super.onResume();
+        //update live data
+        configViewModel.updateLiveData();
+    }
 
     @Override
     protected void onDestroy() {
