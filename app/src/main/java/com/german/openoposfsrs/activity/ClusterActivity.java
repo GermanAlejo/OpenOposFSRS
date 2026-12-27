@@ -6,6 +6,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -53,6 +54,16 @@ public class ClusterActivity extends BaseActivity {
 
 
         //Listeners
+        clusterViewModel.getDraftName().observe(this, nameText -> {
+            if(nameText == null) {
+                return;
+            }
+            if(!nameText.equals(title.getText().toString())) {
+                title.setText(nameText);
+                title.setSelection(nameText.length());
+            }
+        });
+
         title.addTextChangedListener(new SimpleTextWatcher() {
             @Override
             public void afterTextChanged(Editable s) {
@@ -61,7 +72,7 @@ public class ClusterActivity extends BaseActivity {
         });
 
         //Load new view with new TemaBtn
-        newTemaBtn.setOnClickListener(v -> TemaDialogFragment.newInstance(null).show(getSupportFragmentManager(), TEMA_DIALOG_TAG));
+        newTemaBtn.setOnClickListener(v -> openTemaDialog(null));
         deleteClusterBtn.setOnClickListener(v -> clusterViewModel.cancelEdit());
         saveClusterBtn.setOnClickListener(v -> {
             if(title.getText().toString().trim().isEmpty()) {
@@ -120,7 +131,16 @@ public class ClusterActivity extends BaseActivity {
 
         ViewModelFactory vmFactory = ViewModelFactory.getViewModelFactoryInstance();
         return new ViewModelProvider(this, vmFactory).get(ClusterViewModel.class);
+    }
 
+    /**
+     * Function to open the modal with the tema edit
+     *
+     * @param temaId id of the tema to edit, null if new tema
+     */
+    private void openTemaDialog(@Nullable Long temaId) {
+        if (getSupportFragmentManager().findFragmentByTag(TEMA_DIALOG_TAG) != null) return;   // ignore double taps
+        TemaDialogFragment.newInstance(temaId).show(getSupportFragmentManager(), TEMA_DIALOG_TAG);
     }
 
 }

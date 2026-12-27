@@ -3,7 +3,6 @@ package com.german.openoposfsrs.adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
@@ -12,8 +11,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import com.german.openoposfsrs.R;
-import com.german.openoposfsrs.entity.ClusterEntity;
 import com.german.openoposfsrs.entity.ClusterWithTemas;
+import com.german.openoposfsrs.utils.Listeners;
 
 import java.util.Objects;
 
@@ -23,10 +22,7 @@ import static android.view.View.VISIBLE;
 
 public class ClusterAdapter extends ListAdapter<ClusterWithTemas, ClusterAdapter.ViewHolder> {
 
-    public interface Listener {
-        void onAddCluster();
-        void onAddTema(ClusterEntity cluster);
-    }
+    private final Listeners.ClusterListener listener;
 
     private static final DiffUtil.ItemCallback<ClusterWithTemas> DIFF = new DiffUtil.ItemCallback<>() {
         @Override
@@ -41,11 +37,12 @@ public class ClusterAdapter extends ListAdapter<ClusterWithTemas, ClusterAdapter
         }
     };
 
-    public ClusterAdapter() {
+    public ClusterAdapter(Listeners.ClusterListener listener) {
         super(DIFF);
+        this.listener = listener;
     }
 
-    public static class ViewHolder extends RecyclerView.ViewHolder {
+    public class ViewHolder extends RecyclerView.ViewHolder {
         final EditText name;
         final RecyclerView temasContainer;
         final TextView emptyText;
@@ -61,7 +58,12 @@ public class ClusterAdapter extends ListAdapter<ClusterWithTemas, ClusterAdapter
             temasContainer.setNestedScrollingEnabled(false);
             temasContainer.setAdapter(temaAdapter);
             // click listeners also go here
-
+            v.setOnClickListener(x -> {
+                int pos = getBindingAdapterPosition();
+                if (pos != RecyclerView.NO_POSITION) {
+                    listener.onClusterClicked(getItem(pos).getCluster());
+                }
+            });
         }
     }
 

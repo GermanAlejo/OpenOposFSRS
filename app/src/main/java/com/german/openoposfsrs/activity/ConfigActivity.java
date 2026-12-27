@@ -1,5 +1,6 @@
 package com.german.openoposfsrs.activity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -9,7 +10,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.german.openoposfsrs.R;
 import com.german.openoposfsrs.adapter.ClusterAdapter;
+import com.german.openoposfsrs.entity.ClusterEntity;
 import com.german.openoposfsrs.utils.ActivityBinder;
+import com.german.openoposfsrs.utils.Listeners;
 import com.german.openoposfsrs.utils.ViewModelFactory;
 import com.german.openoposfsrs.viewModel.ConfigViewModel;
 import timber.log.Timber;
@@ -21,9 +24,10 @@ import java.util.function.Supplier;
 
 import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
+import static com.german.openoposfsrs.utils.ActivityConstants.CLUSTER_ID_KEY;
 import static com.german.openoposfsrs.utils.ActivityConstants.CONFIG_ID_KEY;
 
-public class ConfigActivity extends BaseActivity {
+public class ConfigActivity extends BaseActivity implements Listeners.ClusterListener {
     private static final String TAG = "ConfigActivity";
     private ConfigViewModel configViewModel;
 
@@ -42,7 +46,7 @@ public class ConfigActivity extends BaseActivity {
         //Get initial empty text
         final TextView emptyText = findViewById(R.id.empty_cluster_text);
 
-        final ClusterAdapter clusterAdapter = new ClusterAdapter();
+        final ClusterAdapter clusterAdapter = new ClusterAdapter(this);
 
         //Get buttons
         final Button newClusterBtn = findViewById(R.id.new_cluster_btn);
@@ -61,8 +65,6 @@ public class ConfigActivity extends BaseActivity {
         //Btn listener events
         //Event to create new empty cluster
         binder.openNewViewListener(newClusterBtn, ClusterActivity.class, null, setClusterActivityUI());
-
-        //TODO: Event to edit a cluster
 
         //Load current temas
         configViewModel.getAllClusters().observe(this, items -> {
@@ -99,6 +101,14 @@ public class ConfigActivity extends BaseActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+    }
+
+    @Override
+    public void onClusterClicked(ClusterEntity cluster) {
+        Intent i = new Intent(this, ClusterActivity.class);
+        i.putExtra(CONFIG_ID_KEY, configViewModel.getCurrentConfig().getUid());
+        i.putExtra(CLUSTER_ID_KEY, cluster.getUid());
+        startActivity(i);
     }
 
     /**

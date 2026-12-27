@@ -25,6 +25,7 @@ public interface ConfigRepository {
     void findAllClusters(Consumer<List<ClusterEntity>> callback);
     void findAllClusterByConfigId(Long id, Consumer<List<ConfigWithCluster>> callback);
     void findAllItemsByConfigId(Long id, Consumer<List<ClusterWithTemas>> callback);
+    void findClusterWithTemasByClusterId(Long id, Consumer<ClusterWithTemas> callback);
     void insert(ClusterEntity cluster);
     void update(ClusterEntity cluster);
     void delete(ClusterEntity cluster);

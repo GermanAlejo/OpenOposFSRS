@@ -1,9 +1,6 @@
 package com.german.openoposfsrs.entity;
 
-import androidx.room.Entity;
-import androidx.room.ForeignKey;
-import androidx.room.PrimaryKey;
-import androidx.room.TypeConverters;
+import androidx.room.*;
 import com.german.openoposfsrs.converter.OposConverter;
 import com.german.openoposfsrs.utils.EntityEnums;
 
@@ -32,6 +29,21 @@ public class ClusterEntity {
     private Instant createdAt;
 
     public ClusterEntity(String title, long configId) {
+        this.title = title;
+        this.difficulty = EntityEnums.Difficulty.EASY;
+        this.state = EntityEnums.State.PENDING;
+        this.weight = EntityEnums.Weight.LOW;
+        this.configId = configId;
+        this.createdAt = Instant.now();
+    }
+
+    /**
+     * Constructor to copy Cluster in edit mode
+     *
+     */
+    @Ignore
+    public ClusterEntity(long uid, String title, long configId) {
+        this.uid = uid;
         this.title = title;
         this.difficulty = EntityEnums.Difficulty.EASY;
         this.state = EntityEnums.State.PENDING;

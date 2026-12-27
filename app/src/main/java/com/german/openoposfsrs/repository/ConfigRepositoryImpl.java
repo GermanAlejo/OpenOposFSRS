@@ -92,6 +92,11 @@ public class ConfigRepositoryImpl implements ConfigRepository {
     }
 
     @Override
+    public void findClusterWithTemasByClusterId(Long id, Consumer<ClusterWithTemas> callback) {
+        executorService.execute(() -> callback.accept(clusterDao.findClusterWithTemasByClusterId(id)));
+    }
+
+    @Override
     public void findClusterLast(Consumer<ClusterEntity> callback) {
         executorService.execute(() -> callback.accept(clusterDao.findLast()));
     }

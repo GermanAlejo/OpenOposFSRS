@@ -4,7 +4,6 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.ViewModel;
-import com.german.openoposfsrs.R;
 import com.german.openoposfsrs.entity.ClusterEntity;
 import com.german.openoposfsrs.entity.ClusterWithTemas;
 import com.german.openoposfsrs.entity.OposConfigEntity;
@@ -17,12 +16,14 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+import static com.german.openoposfsrs.utils.ActivityConstants.CLUSTER_ID_KEY;
 import static com.german.openoposfsrs.utils.ActivityConstants.CONFIG_ID_KEY;
 
 public class ClusterViewModel extends ViewModel {
     private static final String TAG = "ClusterViewModel";
     private final ConfigRepository configRepository;
     private OposConfigEntity config;
+    private Long draftClusterId;
     //Live data
     private final MutableLiveData<List<TemaEntity>> draftTemas = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<String> draftName = new MutableLiveData<>("");
@@ -63,20 +64,44 @@ public class ClusterViewModel extends ViewModel {
     public ClusterViewModel(ConfigRepository configRepository, SavedStateHandle handle) {
         this.configRepository = configRepository;
         Optional<Long> configIdOpt = Optional.ofNullable(handle.get(CONFIG_ID_KEY));
+        Optional<Long> clusterIdOpt = Optional.ofNullable(handle.get(CLUSTER_ID_KEY));
+
+        //Set config
         configIdOpt.ifPresentOrElse(configId ->
                 configRepository.findConfigById(configId, loaded -> {
                     Timber.tag(TAG).i("Loading config from repo");
                     config = loaded;
                 }), () -> {
             Timber.tag(TAG).e("Config id not found");
-            throw new RuntimeException("Error config not found");
+            throw new RuntimeException("Error config id not received");
         });
+        //Set cluster and temas
+        clusterIdOpt.ifPresent(clusterId ->
+                configRepository.findClusterWithTemasByClusterId(clusterId, loaded -> {
+                    Timber.tag(TAG).i("Loading cluster with id: %s", clusterId);
+                    ClusterEntity loadedCluster = loaded.getCluster();
+                    List<TemaEntity> loadedTemas = loaded.getTemas();
+                    draftName.postValue(loadedCluster.getTitle());
+                    draftTemas.postValue(new ArrayList<>(loadedTemas));
+                    draftClusterId = loadedCluster.getUid();
+                })
+        );
     }
 
 
-    //Create the cluster and save into DB
+    /**
+     * Method to avoid mutability
+     *
+     * @return a new Cluster with temas object
+     */
     private ClusterWithTemas createNewItem() {
-        ClusterEntity cluster = new ClusterEntity(draftName.getValue(), config.getUid());
+        ClusterEntity cluster;
+        //set id to original
+        if(draftClusterId != null) {
+            cluster = new ClusterEntity(draftClusterId, draftName.getValue(), config.getUid());
+        } else {
+            cluster = new ClusterEntity(draftName.getValue(), config.getUid());
+        }
         return new ClusterWithTemas(cluster, draftTemas.getValue());
     }
 

@@ -37,6 +37,13 @@ public interface ClusterDao {
 
     @Transaction
     @Query("""
+        SELECT * FROM CLUSTER c
+        WHERE c.uid = :id
+        """)
+    ClusterWithTemas findClusterWithTemasByClusterId(Long id);
+
+    @Transaction
+    @Query("""
             SELECT * FROM Cluster c
             WHERE c.configId = :id
             ORDER BY createdAt
