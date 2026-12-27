@@ -1,25 +1,21 @@
 package com.german.openoposfsrs.activity;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.german.openoposfsrs.R;
 import com.german.openoposfsrs.adapter.ClusterAdapter;
 import com.german.openoposfsrs.utils.ActivityBinder;
-import com.german.openoposfsrs.utils.LocaleHelper;
 import com.german.openoposfsrs.utils.ViewModelFactory;
 import com.german.openoposfsrs.viewModel.ConfigViewModel;
 import timber.log.Timber;
 
 import java.io.Serializable;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -27,17 +23,9 @@ import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
 import static com.german.openoposfsrs.utils.ActivityConstants.CONFIG_ID_KEY;
 
-public class ConfigActivity extends AppCompatActivity {
+public class ConfigActivity extends BaseActivity {
     private static final String TAG = "ConfigActivity";
     private ConfigViewModel configViewModel;
-
-    @Override
-    protected void attachBaseContext(Context newBase) {
-        // Read saved language (e.g. from SharedPreferences)
-        String lang = newBase.getSharedPreferences("prefs", MODE_PRIVATE)
-                .getString("language", Locale.getDefault().getLanguage());
-        super.attachBaseContext(LocaleHelper.setLocale(newBase, lang));
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

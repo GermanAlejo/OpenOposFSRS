@@ -1,40 +1,28 @@
 package com.german.openoposfsrs.activity;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.text.Editable;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.german.openoposfsrs.R;
 import com.german.openoposfsrs.adapter.TemaAdapter;
 import com.german.openoposfsrs.utils.ActivityBinder;
-import com.german.openoposfsrs.utils.LocaleHelper;
 import com.german.openoposfsrs.utils.SimpleTextWatcher;
 import com.german.openoposfsrs.utils.ViewModelFactory;
 import com.german.openoposfsrs.viewModel.ClusterViewModel;
 import timber.log.Timber;
 
-import java.util.Locale;
-
 import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
 
-public class ClusterActivity extends AppCompatActivity {
+public class ClusterActivity extends BaseActivity {
     private static final String TAG = "ClusterActivity";
     private ClusterViewModel clusterViewModel;
-
-    @Override
-    protected void attachBaseContext(Context newBase) {
-        String lang = newBase.getSharedPreferences("prefs", MODE_PRIVATE)
-                .getString("language", Locale.getDefault().getLanguage());
-        super.attachBaseContext(LocaleHelper.setLocale(newBase, lang));
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
