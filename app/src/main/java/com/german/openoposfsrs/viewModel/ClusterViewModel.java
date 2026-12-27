@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.ViewModel;
+import com.german.openoposfsrs.R;
 import com.german.openoposfsrs.entity.ClusterEntity;
 import com.german.openoposfsrs.entity.ClusterWithTemas;
 import com.german.openoposfsrs.entity.OposConfigEntity;
@@ -13,6 +14,7 @@ import timber.log.Timber;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import static com.german.openoposfsrs.utils.ActivityConstants.CONFIG_ID_KEY;
@@ -25,10 +27,29 @@ public class ClusterViewModel extends ViewModel {
     private final MutableLiveData<List<TemaEntity>> draftTemas = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<String> draftName = new MutableLiveData<>("");
     private final MutableLiveData<Boolean> isDone = new MutableLiveData<>(false);
+    private final MutableLiveData<String> titleError = new MutableLiveData<>();
+
+    public LiveData<String> getTitleError() {
+        return titleError;
+    }
 
     //helper methods
     public LiveData<List<TemaEntity>> getDraftTemas() {
         return draftTemas;
+    }
+
+    /**
+     * Find the tema with the id in the current list of temas
+     *
+     * @param temaId id of the tema to edit
+     * @return the Tema to edit
+     */
+    public TemaEntity findDraftTema(Long temaId) {
+        List<TemaEntity> draftTemaList = draftTemas.getValue();
+        Optional<TemaEntity> opt = draftTemaList.stream()
+                .filter(temaEntity -> Objects.equals(temaEntity.getUid(), temaId))
+                .findFirst();
+        return opt.orElse(null);
     }
 
     public LiveData<String> getDraftName() {
@@ -78,13 +99,34 @@ public class ClusterViewModel extends ViewModel {
         draftTemas.setValue(listAux);
     }
 
+    /**
+     * Replace the Tema edited with the updated version
+     *
+     * @param updated New Updated tema
+     */
+    public void updateTema(TemaEntity updated) {
+        List<TemaEntity> updatedList = new ArrayList<>(draftTemas.getValue());
+        for (int i = 0; i < updatedList.size(); i++) {
+            TemaEntity current = updatedList.get(i);
+            if (current.getUid().equals(updated.getUid())) {
+                updatedList.set(i, updated);
+            }
+        }
+        draftTemas.setValue(updatedList);
+    }
+
     public void cancelEdit() {
         isDone.postValue(true);
     }
 
+    /**
+     * Save the cluster being created/edited
+     *
+     */
     public void saveCluster() {
-        //TODO Show error here
+        //Show error here
         if (draftName.getValue().isEmpty()) {
+            Timber.tag(TAG).e("Name is empty");
             return;
         }
         ClusterWithTemas item = createNewItem();

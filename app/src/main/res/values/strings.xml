@@ -17,4 +17,7 @@
     <string name="new_cluster">New Cluster</string>
     <string name="save_cluster">Save Cluster</string>
     <string name="delete_cluster">Delete Cluster</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="title_required">The title is required</string>
 </resources>

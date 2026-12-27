@@ -27,7 +27,8 @@
         <EditText android:id="@+id/cluster_edit_title"
                   android:layout_width="wrap_content"
                   android:layout_height="wrap_content"
-                  android:text="@string/cluster_placeholder_title"
+                  android:inputType="textCapSentences"
+                  android:hint="@string/cluster_placeholder_title"
                   android:textColor="@color/white"
         />
     </LinearLayout>

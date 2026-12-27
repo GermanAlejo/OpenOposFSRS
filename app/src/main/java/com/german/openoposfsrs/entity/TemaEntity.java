@@ -42,6 +42,19 @@ public class TemaEntity {
         this.createdAt = Instant.now();
     }
 
+    /**
+     * Deep copy method
+     */
+    public TemaEntity(TemaEntity otherToCopy) {
+        this.uid = 0L;
+        this.title = otherToCopy.getTitle();
+        this.clusterId = otherToCopy.getClusterId();
+        this.createdAt = Instant.now();
+        this.difficulty = EntityEnums.Difficulty.EASY;
+        this.state = EntityEnums.State.PENDING;
+        this.weight = EntityEnums.Weight.LOW;
+    }
+
     public Long getUid() {
         return uid;
     }

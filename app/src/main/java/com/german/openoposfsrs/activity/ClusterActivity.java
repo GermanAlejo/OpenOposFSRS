@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.german.openoposfsrs.R;
 import com.german.openoposfsrs.adapter.TemaAdapter;
+import com.german.openoposfsrs.dialogFragment.TemaDialogFragment;
 import com.german.openoposfsrs.utils.ActivityBinder;
 import com.german.openoposfsrs.utils.SimpleTextWatcher;
 import com.german.openoposfsrs.utils.ViewModelFactory;
@@ -19,6 +20,7 @@ import timber.log.Timber;
 
 import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
+import static com.german.openoposfsrs.utils.ActivityConstants.TEMA_DIALOG_TAG;
 
 public class ClusterActivity extends BaseActivity {
     private static final String TAG = "ClusterActivity";
@@ -58,8 +60,21 @@ public class ClusterActivity extends BaseActivity {
             }
         });
 
+        //Load new view with new TemaBtn
+        newTemaBtn.setOnClickListener(v -> TemaDialogFragment.newInstance(null).show(getSupportFragmentManager(), TEMA_DIALOG_TAG));
         deleteClusterBtn.setOnClickListener(v -> clusterViewModel.cancelEdit());
-        saveClusterBtn.setOnClickListener(v -> clusterViewModel.saveCluster());
+        saveClusterBtn.setOnClickListener(v -> {
+            if(title.getText().toString().trim().isEmpty()) {
+                title.setError(getString(R.string.title_required));
+                return;
+            }
+            title.setError(null);
+            clusterViewModel.saveCluster();
+        });
+
+        //observe error
+        //clusterViewModel.getTitleError().observe(this, title::setError);
+
         //Finish and go back to previous view
         clusterViewModel.isDone().observe(this, isDone -> {
             if(isDone) {
@@ -70,8 +85,6 @@ public class ClusterActivity extends BaseActivity {
         //Listeners and handle list
         temasList.setLayoutManager(new LinearLayoutManager(this));
         temasList.setAdapter(temaAdapter);
-
-        //TODO Load new view with new TemaBtn
 
         //Load current temas
         clusterViewModel.getDraftTemas().observe(this, temas -> {
@@ -87,7 +100,6 @@ public class ClusterActivity extends BaseActivity {
     }
 
 
-
     @Override
     protected void onDestroy() {
         super.onDestroy();
@@ -95,7 +107,8 @@ public class ClusterActivity extends BaseActivity {
 
     /**
      * Method to create the VM with the values from previous UI
-     * @return
+     *
+     * @return the clusterVM from the factory
      */
     private ClusterViewModel getClusterViewModel() {
         Timber.tag("Getting Cluster from config activity");

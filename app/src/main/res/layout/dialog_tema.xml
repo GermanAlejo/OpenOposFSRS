@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical"
+              android:padding="24dp"
+              android:background="@drawable/card_round_styrgian_full">
+
+    <EditText android:id="@+id/dialog_tema_title"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:hint="@string/tema_placeholder"
+              android:inputType="textCapSentences"
+              android:textColor="@color/white"
+    />
+
+    <!-- difficulty buttons here -->
+    <LinearLayout android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:orientation="horizontal"
+                  android:layout_marginTop="16dp">
+        <Button android:id="@+id/dialog_cancel_btn"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/well_read"
+                android:text="@string/cancel" />
+        <Button android:id="@+id/dialog_save_btn"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/green"
+                android:text="@string/save" />
+    </LinearLayout>
+</LinearLayout>

@@ -5,4 +5,5 @@ public final class ActivityConstants {
 
     //Extra parameter names
     public static final String CONFIG_ID_KEY = "configId";
+    public static final String TEMA_DIALOG_TAG = "tema_dialog";
 }
