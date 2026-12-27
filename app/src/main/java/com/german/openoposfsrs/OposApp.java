@@ -21,9 +21,8 @@ public class OposApp extends Application {
     public void onCreate() {
         INSTANCE = this;
         super.onCreate();
-        if (BuildConfig.DEBUG) {
-            Timber.plant();
-        }
+        Timber.plant(new Timber.DebugTree());
+
         Timber.tag(TAG).i("Opos application started");
         StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder()
                 .detectDiskReads().detectDiskWrites().penaltyLog().build());
