@@ -10,6 +10,7 @@ import com.german.openoposfsrs.OposApp;
 import com.german.openoposfsrs.repository.ConfigRepository;
 import com.german.openoposfsrs.viewModel.ClusterViewModel;
 import com.german.openoposfsrs.viewModel.ConfigViewModel;
+import com.german.openoposfsrs.viewModel.MainViewModel;
 import timber.log.Timber;
 
 
@@ -50,12 +51,15 @@ public class ViewModelFactory implements ViewModelProvider.Factory {
         }
 
         SavedStateHandle handle = SavedStateHandleSupport.createSavedStateHandle(extras);
+        ConfigRepository repo = app.getRepository();
+
+        if(modelClass.isAssignableFrom(MainViewModel.class)) {
+            return (T) new MainViewModel(repo);
+        }
         if(modelClass.isAssignableFrom(ConfigViewModel.class)) {
-            ConfigRepository repo = app.getRepository();
             return (T) new ConfigViewModel(repo);
         }
         if(modelClass.isAssignableFrom(ClusterViewModel.class)) {
-            ConfigRepository repo = app.getRepository();
             return (T) new ClusterViewModel(repo, handle);
         }
         Timber.tag(TAG).e("Error in ViewModel factory");

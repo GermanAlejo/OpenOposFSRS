@@ -28,7 +28,7 @@ public class BaseActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        EdgeToEdge.enable(this);               // before super.onCreate
+        EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
     }
 
@@ -45,7 +45,7 @@ public class BaseActivity extends AppCompatActivity {
     }
 
     /**
-     *
+     * Method to apply by java code some insets and ensure the app window margins
      */
     private void applyInsets() {
         Timber.tag(TAG).i("Appying insets from base activity");
@@ -65,5 +65,4 @@ public class BaseActivity extends AppCompatActivity {
             return WindowInsetsCompat.CONSUMED;
         });
     }
-
 }

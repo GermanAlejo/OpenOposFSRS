@@ -19,20 +19,17 @@ public class OposApp extends Application {
 
     @Override
     public void onCreate() {
+        INSTANCE = this;
         super.onCreate();
-        if(BuildConfig.DEBUG) {
+        if (BuildConfig.DEBUG) {
             Timber.plant();
         }
         Timber.tag(TAG).i("Opos application started");
         StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder()
                 .detectDiskReads().detectDiskWrites().penaltyLog().build());
 
-        if (db == null || !db.isOpen()) {
-            Timber.tag(TAG).i("Initializing DB");
-            db = AppDatabase.getInstance(this);
-        } else {
-            Timber.tag(TAG).i("DB Already initialized");
-        }
+        Timber.tag(TAG).i("Initializing DB");
+        db = AppDatabase.getInstance(this);
         //Initialize REPO
         repository = new ConfigRepositoryImpl(db);
     }
@@ -51,8 +48,6 @@ public class OposApp extends Application {
     @Override
     public void onTerminate() {
         super.onTerminate();
-        Timber.tag(TAG).i("Terminating Opos App - Closing opos db");
-        db.close();
     }
 
     public static OposApp getInstance() {

@@ -23,14 +23,9 @@ public class ConfigViewModel extends ViewModel {
         configRepository.loadInitial(loaded -> {
             Timber.tag(TAG).i("Loading config from repo");
             config = loaded;
-            //Initial data
-            initializeDisplayData();
+            //Load data
+            updateLiveData();
         });
-    }
-
-    private void initializeDisplayData() {
-        Timber.tag(TAG).i("Initializing display data");
-        configRepository.findAllItemsByConfigId(config.getUid(), allClusters::postValue);
     }
 
     public MutableLiveData<List<ClusterWithTemas>> getAllClusters() {
@@ -47,6 +42,10 @@ public class ConfigViewModel extends ViewModel {
 
     public void updateLiveData() {
         Timber.tag(TAG).i("Updating display data");
+        if(config == null) {
+            Timber.tag(TAG).w("Config not loaded yet");
+            return;
+        }
         //update clusters
         configRepository.findAllItemsByConfigId(config.getUid(), allClusters::postValue);
     }

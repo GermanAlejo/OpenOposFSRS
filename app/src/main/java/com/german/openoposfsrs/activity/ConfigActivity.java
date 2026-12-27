@@ -66,6 +66,10 @@ public class ConfigActivity extends BaseActivity {
 
         //Load current temas
         configViewModel.getAllClusters().observe(this, items -> {
+            if (items == null) {
+                Timber.tag(TAG).w("Repo has not laoded yet");
+                return;
+            }
             //change visibility depending on whether we already have subjects
             if (items.isEmpty()) {
                 emptyText.setVisibility(VISIBLE);
@@ -99,6 +103,7 @@ public class ConfigActivity extends BaseActivity {
 
     /**
      * Set map with values for the cluster edit/new UI
+     *
      * @return
      */
     private Map<String, Supplier<Serializable>> setClusterActivityUI() {
