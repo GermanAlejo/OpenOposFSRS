@@ -142,6 +142,12 @@ public class ClusterViewModel extends ViewModel {
 
     public void cancelEdit() {
         isDone.postValue(true);
+        if(draftClusterId == null) {
+            //We are in edit mode
+            return;
+        }
+        //Delete the cluster
+        configRepository.deleteClusterById(draftClusterId);
     }
 
     /**

@@ -30,10 +30,17 @@ public interface ClusterDao {
     List<ConfigWithCluster> findAllClustersByConfigId(Long id);
 
     @Update
-    void update(ClusterEntity tema);
+    void update(ClusterEntity cluster);
 
     @Delete
-    void delete(ClusterEntity tema);
+    void delete(ClusterEntity cluster);
+
+    @Transaction
+    @Query("""
+           DELETE FROM CLUSTER
+           WHERE uid = :id
+           """)
+    void deleteById(Long id);
 
     @Transaction
     @Query("""

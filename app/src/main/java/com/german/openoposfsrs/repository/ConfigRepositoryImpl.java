@@ -117,6 +117,11 @@ public class ConfigRepositoryImpl implements ConfigRepository {
     }
 
     @Override
+    public void deleteClusterById(Long clusterId) {
+        executorService.execute(() -> clusterDao.deleteById(clusterId));
+    }
+
+    @Override
     public void saveClusterWithTemas(ClusterWithTemas item, Runnable onDone) {
         executorService.execute(() -> {
             db.runInTransaction(() -> {
