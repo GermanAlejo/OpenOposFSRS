@@ -18,7 +18,7 @@
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content">
 
-        <EditText android:id="@+id/cluster_text"
+        <TextView android:id="@+id/cluster_text"
                   android:layout_width="wrap_content"
                   android:layout_height="match_parent"
                   android:text="@string/cluster_placeholder_title"

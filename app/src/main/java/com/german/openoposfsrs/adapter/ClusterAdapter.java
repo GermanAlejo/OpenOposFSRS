@@ -3,7 +3,6 @@ package com.german.openoposfsrs.adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.EditText;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
@@ -43,7 +42,7 @@ public class ClusterAdapter extends ListAdapter<ClusterWithTemas, ClusterAdapter
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder {
-        final EditText name;
+        final TextView name;
         final RecyclerView temasContainer;
         final TextView emptyText;
         final TemaAdapter temaAdapter = new TemaAdapter();
