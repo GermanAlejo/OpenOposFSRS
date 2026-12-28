@@ -24,6 +24,7 @@ public class ClusterViewModel extends ViewModel {
     private final ConfigRepository configRepository;
     private OposConfigEntity config;
     private Long draftClusterId;
+    private long nextTempid = -1;
     //Live data
     private final MutableLiveData<List<TemaEntity>> draftTemas = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<String> draftName = new MutableLiveData<>("");
@@ -112,7 +113,7 @@ public class ClusterViewModel extends ViewModel {
     //Create new tema and save into DB
     public void addTema(String title) {
         //Set without cluster
-        TemaEntity tema = new TemaEntity(title, -1L);
+        TemaEntity tema = new TemaEntity(title, nextTempid--);
         List<TemaEntity> listAux = new ArrayList<>(draftTemas.getValue());
         listAux.add(tema);
         draftTemas.setValue(listAux);
@@ -120,7 +121,7 @@ public class ClusterViewModel extends ViewModel {
 
     public void removeTema(TemaEntity tema) {
         List<TemaEntity> listAux = new ArrayList<>(draftTemas.getValue());
-        listAux.remove(tema);
+        listAux.removeIf(t -> Objects.equals(t.getUid(), tema.getUid()));
         draftTemas.setValue(listAux);
     }
 
@@ -133,8 +134,9 @@ public class ClusterViewModel extends ViewModel {
         List<TemaEntity> updatedList = new ArrayList<>(draftTemas.getValue());
         for (int i = 0; i < updatedList.size(); i++) {
             TemaEntity current = updatedList.get(i);
-            if (current.getUid().equals(updated.getUid())) {
+            if (Objects.equals(updatedList.get(i).getUid(), current.getUid())) {
                 updatedList.set(i, updated);
+                break;
             }
         }
         draftTemas.setValue(updatedList);

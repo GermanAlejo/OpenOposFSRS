@@ -57,7 +57,7 @@ public class ClusterAdapter extends ListAdapter<ClusterWithTemas, ClusterAdapter
             temasContainer.setLayoutManager(new LinearLayoutManager(v.getContext()));
             temasContainer.setNestedScrollingEnabled(false);
             temasContainer.setAdapter(temaAdapter);
-            // click listeners also go here
+            //open cluster view (When we tap we open a new view to edit the cluster)
             v.setOnClickListener(x -> {
                 int pos = getBindingAdapterPosition();
                 if (pos != RecyclerView.NO_POSITION) {

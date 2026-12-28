@@ -99,12 +99,13 @@ public class ClusterActivity extends BaseActivity {
 
         //Load current temas
         clusterViewModel.getDraftTemas().observe(this, temas -> {
-            if (temas.isEmpty()) {
+            if (temas == null || temas.isEmpty()) {
                 emptyText.setVisibility(VISIBLE);
                 temasList.setVisibility(GONE);
             } else {
                 emptyText.setVisibility(GONE);
                 temasList.setVisibility(VISIBLE);
+                temaAdapter.submitList(temas);
             }
         });
 

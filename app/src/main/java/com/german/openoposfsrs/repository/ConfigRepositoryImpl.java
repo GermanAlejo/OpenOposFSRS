@@ -137,13 +137,21 @@ public class ConfigRepositoryImpl implements ConfigRepository {
 
                 List<TemaEntity> temas = item.getTemas();
                 List<Long> keep = new ArrayList<>();
-                for (TemaEntity t : temas) if (t.getUid() > 0) keep.add(t.getUid());
+                for (TemaEntity t : temas) {
+                    Long uid = t.getUid();
+                    if (uid != null && uid > 0) {
+                        keep.add(t.getUid());
+                    }
+                }
 
                 if (keep.isEmpty()) temaDao.deleteAllByCluster(clusterId);
                 else temaDao.deleteByClusterNotIn(clusterId, keep);
 
                 for (TemaEntity t : temas) {
-                    if (t.getUid() < 0) t.setUid(0L);
+                    Long uid = t.getUid();
+                    if (uid == null || uid < 0) {
+                        t.setUid(null);
+                    }
                     t.setClusterId(clusterId);
                 }
                 temaDao.upsertAll(temas);
